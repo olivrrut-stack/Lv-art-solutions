@@ -119,8 +119,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero{display:grid;gap:40px;padding-top:clamp(40px,6vw,88px);padding-bottom:var(--sec)}
 .hero h1{font-size:var(--t-display);line-height:.96;letter-spacing:-.03em;color:var(--champ);text-wrap:balance}
 .hero .sub{font:500 var(--t-sub)/1.5 var(--text);max-width:24.5em;margin:clamp(24px,3vw,40px) 0 clamp(28px,3vw,40px)}
-.hero-photo{margin:0}
-.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+/* Phones and tablets: the photo leads, as a wide crop, so the first screen shows real work */
+.hero-photo{margin:0;order:-1}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 95%}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fade{from{opacity:0}}
 .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
@@ -298,13 +299,14 @@ footer .links a:hover{color:var(--champ)}
   .steps li,.steps li:first-child{display:block;border-top:2px solid var(--gold);padding-top:20px}
   .steps .n{display:block;margin-bottom:28px}
   .ruled.two{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
-  .hero-photo img{aspect-ratio:4/3;object-position:50% 88%}
+  .hero-photo img{aspect-ratio:2/1;object-position:50% 95%}
 }
 @media (min-width:960px){
   :root{--head-h:76px}
   html{scroll-padding-top:calc(var(--head-h) + 24px)}
   .hero{grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,80px);align-items:center;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
-  .hero-photo img{aspect-ratio:4/5;max-height:calc(100vh - var(--head-h) - 96px)}
+  .hero-photo{order:0}
+  .hero-photo img{aspect-ratio:4/5;object-position:50% 40%;max-height:calc(100vh - var(--head-h) - 96px)}
   .about-cols{grid-template-columns:4fr 7fr;gap:72px}
   .a-left,.exp-grid>h2{position:sticky;top:calc(var(--head-h) + 24px);align-self:start}
   .feat-grid{grid-template-columns:5fr 6fr;gap:80px;align-items:start}
@@ -346,7 +348,7 @@ footer .links a:hover{color:var(--champ)}
       <a class="btn btn-line" href="tel:+15612235329">Call 561-223-5329</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="assets/gallery-bronze-rigging.webp" width="1000" height="1346" fetchpriority="high" alt="A bronze statue being rigged with straps off its stone base, palm trees behind"></figure>
+  <figure class="hero-photo"><img src="assets/gallery-bronze-rigging.webp" srcset="assets/gallery-bronze-rigging-750.webp 750w, assets/gallery-bronze-rigging.webp 1000w" sizes="(min-width:960px) 40vw, 100vw" width="1000" height="1346" fetchpriority="high" alt="A bronze statue being rigged with straps off its stone base, palm trees behind"></figure>
 </section>
 <p class="strip pad">Art <span class="dot">·</span> Care <span class="dot">·</span> Precision</p>
 
@@ -427,21 +429,17 @@ footer .links a:hover{color:var(--champ)}
     <h2>Who We Serve</h2>
     <ul class="ruled">
       <li>Private collectors and homeowners</li>
-      <li>Interior designers and decorators</li>
-      <li>Galleries and art dealers</li>
-      <li>Museums and cultural institutions</li>
-      <li>Hotels, offices, and corporate collections</li>
-      <li>Framers, auction houses, and art advisors</li>
+      <li>Interior designers, decorators, and art advisors</li>
+      <li>Galleries, dealers, framers, and auction houses</li>
+      <li>Museums, hotels, offices, and corporate collections</li>
     </ul>
   </section>
   <section class="why pad">
     <h2>Why Choose LV Art Solutions</h2>
     <ul class="ruled">
-      <li>20 years of experience with a leading international fine art firm, on multimillion-dollar museum, gallery, and private collections</li>
-      <li>Museum-level care for every piece, no matter the size or value</li>
-      <li>Precision installation that is measured, level, and secure the first time</li>
+      <li>20 years with a leading international fine art firm, on multimillion-dollar museum, gallery, and private collections</li>
       <li>Owner-operated, so Luis personally handles your artwork</li>
-      <li>Clean and respectful work in your home or business</li>
+      <li>Measured, level, and secure the first time, with clean, respectful work in your space</li>
       <li>Insured for your peace of mind</li>
     </ul>
   </section>
