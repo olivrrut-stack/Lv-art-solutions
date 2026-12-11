@@ -12,11 +12,19 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="LV Art Solutions | Fine Art Handled With Care and Precision">
 <meta property="og:description" content="Professional art handling, installation, and delivery across South Florida, the U.S., and internationally, backed by 20 years of museum, gallery, and private-collection experience.">
+<!-- If the site moves to a custom domain, update these three URLs -->
+<link rel="canonical" href="https://lv-art-solutions.vercel.app/">
+<meta property="og:url" content="https://lv-art-solutions.vercel.app/">
+<meta property="og:image" content="https://lv-art-solutions.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LV Art Solutions: a bronze statue being rigged off its stone base">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23CFAD72' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23CFAD72'%3ELV%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"LV Art Solutions","description":"Fine art handling, installation, and delivery.","telephone":"+1-561-223-5329","email":"lvthesolution@gmail.com","founder":{"@type":"Person","name":"Luis Velez"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"LV Art Solutions","description":"Fine art handling, installation, crating, and delivery for collectors, designers, galleries, and museums.","telephone":"+1-561-223-5329","email":"lvthesolution@gmail.com","url":"https://lv-art-solutions.vercel.app/","image":"https://lv-art-solutions.vercel.app/assets/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"West Palm Beach","addressRegion":"FL","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Palm Beach County, FL"},{"@type":"State","name":"Florida"},{"@type":"Country","name":"United States"}],"knowsLanguage":["en","es"],"founder":{"@type":"Person","name":"Luis Velez"}}
 </script>
 <link rel="preload" href="assets/fonts/erode-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,8 +119,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero{display:grid;gap:40px;padding-top:clamp(40px,6vw,88px);padding-bottom:var(--sec)}
 .hero h1{font-size:var(--t-display);line-height:.96;letter-spacing:-.03em;color:var(--champ);text-wrap:balance}
 .hero .sub{font:500 var(--t-sub)/1.5 var(--text);max-width:24.5em;margin:clamp(24px,3vw,40px) 0 clamp(28px,3vw,40px)}
-.hero-photo{margin:0}
-.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+/* Phones and tablets: the photo leads, as a wide crop, so the first screen shows real work */
+.hero-photo{margin:0;order:-1}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 95%}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fade{from{opacity:0}}
 .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
@@ -126,14 +135,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .light{background:var(--champ);color:var(--black)}
 .light a,.light h2{color:var(--black)}
 .about{padding-top:var(--sec);padding-bottom:var(--sec)}
-.about-top{display:grid;gap:clamp(24px,3vw,32px)}
-.lead{font:500 var(--t-lead)/1.28 var(--display);letter-spacing:-.01em;max-width:24em;margin:0}
-.about .intro{max-width:38em;margin:0;font-size:clamp(1.125rem,1.05rem + .4vw,1.3125rem)}
-.about-cols{display:grid;gap:40px;margin-top:var(--sec);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--black)}
-.side{background:var(--bronze);color:var(--champ);padding:24px 24px 28px;margin-top:32px}
-.side .label{margin-bottom:14px;color:var(--champ)}
-.side p{margin:0;font-size:1.125rem;line-height:1.55}
+.lead{font:500 var(--t-lead)/1.28 var(--display);letter-spacing:-.01em;max-width:24em;margin:clamp(20px,2.4vw,32px) 0 0}
+.about-cols{display:grid;gap:40px}
 .a-right p{max-width:41em}
+.a-right p:last-child{margin-bottom:0}
 
 /* Shared ruled list (venues, credentials, who we serve, why choose) */
 .ruled{--rule:var(--hair);border-top:1px solid var(--rule)}
@@ -145,7 +150,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .services{padding-top:var(--sec);padding-bottom:var(--sec)}
 .services h2{margin-bottom:clamp(32px,4vw,56px)}
 .svc{border-top:2px solid var(--gold)}
-.svc li{position:relative;isolation:isolate;display:grid;gap:8px;padding:24px 0 26px;border-bottom:1px solid var(--hair)}
+.svc li{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 104px;align-items:start;gap:8px 20px;padding:24px 0 26px;border-bottom:1px solid var(--hair)}
+.svc li>h3,.svc li>p{grid-column:1}
+.svc-ph{grid-column:2;grid-row:1/span 2}
+/* Any photo that opens the full-size viewer */
+.lb-open{display:block;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;font:inherit;text-align:left}
+.svc-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .2s}
+.svc-ph:hover img{opacity:.85}
 .svc li::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-16px;right:-16px;background:rgba(207,173,114,.07);opacity:0;transition:opacity .2s}
 .svc h3{transition:color .2s}
 .svc p{margin:0}
@@ -190,27 +201,39 @@ figcaption{font-size:.9375rem;padding-top:8px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 
-/* Gallery: marquee, right to left */
+/* Gallery: a row the visitor scrolls (swipe, arrows, or keyboard). Nothing moves on its own. */
 .gal{padding-top:var(--sec);padding-bottom:var(--sec);background:var(--raise)}
-.gal h2{margin-bottom:clamp(28px,3.6vw,48px)}
-.marquee{overflow:hidden;padding:20px 0}
-.track{display:flex;width:max-content;animation:scroll 38s linear infinite;will-change:transform}
-.ph{margin:0;padding-right:var(--gap);position:relative;flex:none}
-.ph img{height:var(--gh);width:auto;max-width:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-@keyframes scroll{to{transform:translateX(-33.3333%)}}
-.marquee:focus-visible{outline-offset:-3px}
-.marquee:focus-visible .track{animation-play-state:paused}
-@media (hover:hover) and (pointer:fine){
-  .track:has(.ph:hover){animation-play-state:paused}
-  .ph:hover{z-index:2}
-  .ph:hover img{transform:scale(1.06)}
-}
-@media (prefers-reduced-motion:reduce){
-  .marquee{overflow-x:auto}
-  .track{animation:none;width:max-content}
-  .ph[aria-hidden="true"]{display:none}
-  .ph img{transition:none}
-}
+.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--ui)}
+.gal-sub{margin:16px 0 clamp(24px,3vw,40px)}
+.gal-nav{display:flex;gap:12px;flex:none}
+.arrow{position:relative;flex:none;width:var(--btn-h);height:var(--btn-h);border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;padding:0;transition:background-color .15s,color .15s}
+.arrow i{position:absolute;left:50%;top:50%;width:12px;height:12px;border:solid currentColor;border-width:2px 2px 0 0;transform:translate(-70%,-50%) rotate(45deg)}
+.arrow[data-dir="-1"] i,.arrow[data-step="-1"] i{transform:translate(-30%,-50%) rotate(-135deg)}
+.arrow:hover:not(:disabled){background:var(--gold);color:var(--black)}
+.arrow:active:not(:disabled){background:#B99A62;color:var(--black)}
+.arrow:disabled{opacity:.35;cursor:default}
+.reel{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);padding:0 var(--m) 8px;margin:0;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+.reel:focus-visible{outline-offset:-3px}
+.reel li{flex:none;scroll-snap-align:start}
+.reel figure{margin:0;display:flex;flex-direction:column}
+.reel img{height:var(--gh);width:auto;max-width:none;transition:opacity .2s}
+.reel .lb-open:hover img{opacity:.85}
+.reel figcaption{width:0;min-width:100%;padding-top:10px;font-size:.875rem;line-height:1.45}
+
+/* Full-size photo viewer */
+html:has(.lb[open]){overflow:hidden}
+.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,10,10,.97);color:var(--champ)}
+.lb::backdrop{background:rgba(10,10,10,.97)}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0;padding:76px var(--m) 0}
+.lb img{max-width:100%;max-height:calc(100dvh - 200px);width:auto;height:auto;object-fit:contain;background:none}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ui);padding:20px var(--m) calc(20px + env(safe-area-inset-bottom))}
+.lb-n{display:block;font:700 var(--t-label)/1.2 var(--text);letter-spacing:.16em;color:var(--gold);margin-bottom:6px}
+.lb-cap{margin:0;font-size:1rem;line-height:1.45}
+.lb-close{position:absolute;top:12px;right:var(--m)}
+.lb-close b::before,.lb-close b::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;margin:-1px 0 0 -11px;background:currentColor;transform:rotate(45deg)}
+.lb-close b::after{transform:rotate(-45deg)}
 
 /* Contact */
 .contact{background:var(--gold);color:var(--black);padding-top:var(--sec);padding-bottom:var(--sec)}
@@ -225,6 +248,12 @@ figcaption{font-size:.9375rem;padding-top:8px}
 .rows a:active::before{opacity:1}
 .rows a:hover::before{opacity:1}
 .rows a:hover::after{transform:translateX(4px)}
+.rows a{overflow-wrap:normal}
+.quote{margin-top:clamp(32px,4vw,48px)}
+.quote .label{margin-bottom:12px}
+.quote ul{display:grid;gap:4px 40px;max-width:52em}
+.quote li{padding-left:22px;position:relative}
+.quote li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--black)}
 .area{margin:32px 0 0;font:500 var(--t-sub)/1.5 var(--text);max-width:24.5em}
 
 footer{padding-top:44px;padding-bottom:44px;font-size:.9375rem;border-top:1px solid var(--hair)}
@@ -235,13 +264,21 @@ footer .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--ui)}
 footer .links a{display:inline-flex;align-items:center;min-height:44px}
 footer .links a:hover{color:var(--champ)}
 
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:var(--ui);padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));background:var(--black);border-top:1px solid var(--hair)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom));background:var(--black);border-top:1px solid var(--hair)}
+.mbar .btn{padding:0 8px}
 
-@media (max-width:959px){
+/* The full menu needs about 1180px to sit on one line next to the logo and phone button */
+@media (max-width:1179px){
   .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--m) 16px;background:var(--black);border-bottom:1px solid var(--hair)}
   .nav.open{display:flex}
   .nav a{min-height:var(--btn-h);font-size:1.0625rem;border-top:1px solid var(--hair)}
   .nav a:first-child{border-top:0}
+}
+@media (min-width:1180px){
+  .nav{display:flex}
+  .nav a{white-space:nowrap}
+  .menu-btn{display:none}
+  .top .brand{margin-right:0}
 }
 @media (hover:hover) and (pointer:fine){
   .svc li:hover::before{opacity:1}
@@ -252,23 +289,24 @@ footer .links a:hover{color:var(--champ)}
   body{padding-bottom:0}
   .top .call{display:inline-flex}
   .acts{flex-direction:row}
+  .quote ul{grid-template-columns:1fr 1fr}
   .acts .btn{width:auto}
-  .svc li{grid-template-columns:5fr 7fr;gap:32px;align-items:baseline}
+  .svc li{grid-template-columns:4fr 6fr 176px;gap:32px}
+  .svc li>h3,.svc li>p,.svc-ph{grid-row:1}
+  .svc li>p{grid-column:2}
+  .svc-ph{grid-column:3}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
   .steps li,.steps li:first-child{display:block;border-top:2px solid var(--gold);padding-top:20px}
   .steps .n{display:block;margin-bottom:28px}
   .ruled.two{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
-  .hero-photo img{aspect-ratio:4/3;object-position:50% 88%}
+  .hero-photo img{aspect-ratio:2/1;object-position:50% 95%}
 }
 @media (min-width:960px){
   :root{--head-h:76px}
   html{scroll-padding-top:calc(var(--head-h) + 24px)}
-  .nav{display:flex}
-  .menu-btn{display:none}
-  .top .brand{margin-right:0}
   .hero{grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,80px);align-items:center;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
-  .hero-photo img{aspect-ratio:4/5;max-height:calc(100vh - var(--head-h) - 96px)}
-  .about-top{grid-template-columns:4fr 7fr;gap:72px;align-items:start}
+  .hero-photo{order:0}
+  .hero-photo img{aspect-ratio:4/5;object-position:50% 40%;max-height:calc(100vh - var(--head-h) - 96px)}
   .about-cols{grid-template-columns:4fr 7fr;gap:72px}
   .a-left,.exp-grid>h2{position:sticky;top:calc(var(--head-h) + 24px);align-self:start}
   .feat-grid{grid-template-columns:5fr 6fr;gap:80px;align-items:start}
@@ -290,7 +328,7 @@ footer .links a:hover{color:var(--champ)}
   <nav class="nav" id="nav" aria-label="Sections">
     <a href="#about">About Luis</a>
     <a href="#services">Services</a>
-    <a href="#project">Featured Project</a>
+    <a href="#project">The Mummy Project</a>
     <a href="#how">How It Works</a>
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
@@ -310,28 +348,20 @@ footer .links a:hover{color:var(--champ)}
       <a class="btn btn-line" href="tel:+15612235329">Call 561-223-5329</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="assets/gallery-bronze-rigging.webp" width="1000" height="1346" fetchpriority="high" alt="A bronze statue being rigged with straps off its stone base, palm trees behind"></figure>
+  <figure class="hero-photo"><img src="assets/gallery-bronze-rigging.webp" srcset="assets/gallery-bronze-rigging-750.webp 750w, assets/gallery-bronze-rigging.webp 1000w" sizes="(min-width:960px) 40vw, 100vw" width="1000" height="1346" fetchpriority="high" alt="A bronze statue being rigged with straps off its stone base, palm trees behind"></figure>
 </section>
 <p class="strip pad">Art <span class="dot">·</span> Care <span class="dot">·</span> Precision</p>
 
 <section class="light about pad" id="about">
-  <div class="about-top">
-  <p class="lead">Every piece has value, whether it hangs in a museum, a gallery, or your living room.</p>
-  <p class="intro">Luis Velez spent 20 years with one of the world's most respected fine art firms, moving, installing, and protecting multimillion-dollar artwork for museums and private collectors. Now he brings that experience to a business of his own. From a single painting to a full exhibition, LV Art Solutions treats every work as if it were irreplaceable, because it usually is.</p>
-  </div>
   <div class="about-cols">
     <div class="a-left">
       <h2>About Luis</h2>
-      <aside class="side">
-        <span class="label">Luis Velez</span>
-        <p>Luis Velez brings 20 years of experience with a leading international fine art firm, including work on the Egyptian mummy exhibit at the Cox Science Center, to every project.</p>
-      </aside>
+      <p class="lead">Every piece has value, whether it hangs in a museum, a gallery, or your living room.</p>
     </div>
     <div class="a-right">
       <p>Luis Velez spent 20 years as a fine art handler and installer with a leading international fine art shipping and installation firm, trusted by museums, institutions, and private collectors with multimillion-dollar collections. Based in West Palm Beach, he packed, moved, and installed paintings, sculpture, antiques, and museum pieces of every kind.</p>
       <p>As a Senior Supervisor and Lead Art Handler, Luis directed installation crews in Palm Beach, New York, and San Francisco. He led installs for major exhibitions at Art Basel, Art Miami, Design Miami, Sotheby's, and Christie's, working closely with curators, conservators, designers, and couriers. Returning private clients, curators, and gallery directors regularly asked for him by name.</p>
-      <p>One highlight of his career was helping install the Egyptian mummy exhibit at the Cox Science Center and Aquarium in West Palm Beach. Projects like this call for the steadiest hands in the room: careful planning, exact placement, and full respect for objects that cannot be replaced.</p>
-      <p>That same standard goes into every job, whether it is a museum exhibition, a gallery rehang, or one treasured painting in a private home. Now Luis is taking his craft into a business of his own. He founded LV Art Solutions to bring the same museum-level care straight to collectors, designers, galleries, and businesses, with Luis personally on every job.</p>
+      <p>Now Luis has a business of his own. He founded LV Art Solutions to bring the same museum-level care straight to collectors, designers, galleries, and businesses. From a single painting to a full exhibition, he treats every work as if it were irreplaceable, because it usually is. And Luis is personally on every job.</p>
     </div>
   </div>
 </section>
@@ -339,13 +369,13 @@ footer .links a:hover{color:var(--champ)}
 <section class="services pad" id="services">
   <h2>Services</h2>
   <ul class="svc">
-    <li><h3>Fine Art Handling</h3><p>Careful handling of paintings, works on paper, sculpture, and fragile objects. Every piece is wrapped, padded, and moved with gloves and proper equipment.</p></li>
-    <li><h3>Art Installation</h3><p>Precise hanging and placement for homes, offices, galleries, and exhibitions. This includes measured layouts, gallery walls, heavy and oversized works, mirrors, and secure hardware for every wall type.</p></li>
-    <li><h3>Exhibition Installation</h3><p>Full support for museums and galleries, from unpacking and layout to final placement, leveling, and de-installation when the show closes.</p></li>
-    <li><h3>Collection and Delivery</h3><p>Pickup from galleries, auctions, framers, and storage, with safe local, national, and international transport and placement in your space.</p></li>
-    <li><h3>Moves and Rehangs</h3><p>Taking down, protecting, and rehanging a collection when you move, renovate, or want a fresh look.</p></li>
-    <li><h3>Sculpture and Object Placement</h3><p>Sculpture rigging and secure setup of sculpture, pedestals, and display pieces, indoors or out.</p></li>
-    <li><h3>Custom Crating and Packing</h3><p>Custom crates and museum-grade packing for paintings, sculpture, and custom furniture headed to exhibitions, auctions, storage, or overseas.</p></li>
+    <li><h3>Fine Art Handling</h3><p>Careful handling of paintings, works on paper, sculpture, and fragile objects. Every piece is wrapped, padded, and moved with gloves and proper equipment.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/sculpture-ram-lg.webp" data-cap="Stone and bronze ram sculpture, private residence"><img src="assets/work/sculpture-ram.webp" width="480" height="640" loading="lazy" decoding="async" alt="A stone ram sculpture with bronze horns on a marble floor"></button></li>
+    <li><h3>Art Installation</h3><p>Precise hanging and placement for homes, offices, galleries, and exhibitions. This includes measured layouts, gallery walls, heavy and oversized works, mirrors, and secure hardware for every wall type.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/gallery-three-cutouts-lg.webp" data-cap="Three large cutout panels hung level, with tape marks still on the wall, gallery"><img src="assets/work/gallery-three-cutouts.webp" width="853" height="640" loading="lazy" decoding="async" alt="Three large red, yellow and white cutout figures hung in a row on a gallery wall"></button></li>
+    <li><h3>Exhibition Installation</h3><p>Full support for museums and galleries, from unpacking and layout to final placement, leveling, and de-installation when the show closes.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/exhibition-mobile-room-lg.webp" data-cap="Hanging mobile, paintings and pedestal sculpture, exhibition room"><img src="assets/work/exhibition-mobile-room.webp" width="853" height="640" loading="lazy" decoding="async" alt="A large hanging mobile above an exhibition room with paintings and small sculptures on plinths"></button></li>
+    <li><h3>Collection and Delivery</h3><p>Pickup from galleries, auctions, framers, and storage, with safe local, national, and international transport and placement in your space.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/gallery-marble-pedestals-lg.webp" data-cap="Five marble sculptures delivered and set on pedestals, gallery"><img src="assets/work/gallery-marble-pedestals.webp" width="480" height="640" loading="lazy" decoding="async" alt="Five white marble cartoon-character sculptures on white pedestals in a gallery"></button></li>
+    <li><h3>Moves and Rehangs</h3><p>Taking down, protecting, and rehanging a collection when you move, renovate, or want a fresh look.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/home-hallway-frames-lg.webp" data-cap="Framed works rehung along a hallway, private home"><img src="assets/work/home-hallway-frames.webp" width="853" height="640" loading="lazy" decoding="async" alt="Three framed artworks hung along a home hallway"></button></li>
+    <li><h3>Sculpture and Object Placement</h3><p>Sculpture rigging and secure setup of sculpture, pedestals, and display pieces, indoors or out.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/outdoor-pink-compass-lg.webp" data-cap="Outdoor steel sculpture anchored on a front lawn"><img src="assets/work/outdoor-pink-compass.webp" width="480" height="640" loading="lazy" decoding="async" alt="A tall magenta steel sculpture shaped like a drafting compass on a lawn beside white houses"></button></li>
+    <li><h3>Custom Crating and Packing</h3><p>Custom crates and museum-grade packing for paintings, sculpture, and custom furniture headed to exhibitions, auctions, storage, or overseas.</p><button class="lb-open svc-ph" type="button" data-full="assets/work/sculpture-lamb-unpacked-lg.webp" data-cap="Sculpture unpacked onto protective paper before placement"><img src="assets/work/sculpture-lamb-unpacked.webp" width="480" height="640" loading="lazy" decoding="async" alt="A stone lamb sculpture standing on white protective paper, with a ram behind it"></button></li>
   </ul>
 </section>
 
@@ -353,13 +383,11 @@ footer .links a:hover{color:var(--champ)}
   <h2>The Mummy at the Cox Science Center</h2>
   <div class="feat-grid">
     <div class="shots">
-      <figure class="big"><img src="assets/mummy-ct-1.webp" width="588" height="417" alt="The mummified child being placed on a CT scanner" loading="lazy"><figcaption>The mummified child being placed on the CT scanner.</figcaption></figure>
-      <figure class="small"><img src="assets/mummy-ct-2.webp" width="275" height="180" alt="A second view of the mummy on the CT scanner" loading="lazy"><figcaption>A second view at the scanner.</figcaption></figure>
-    </div>
+      <figure class="big"><img src="assets/mummy-ct-1.webp" width="588" height="417" alt="The mummified child being placed on a CT scanner" loading="lazy"><figcaption>The mummified child being placed on the CT scanner.</figcaption></figure>    </div>
     <div>
       <p>In October 2014, Luis Velez, alongside his brother Antonio Velez, assisted chief curator Carolyn Routledge in positioning a 2,100-year-old mummified child for a CT scan at St. Mary's Medical Center in West Palm Beach. The scan helped doctors determine a likely cause of death ahead of Afterlife: Tombs and Treasures of Ancient Egypt, which opened at the South Florida Science Center and Aquarium (now the Cox Science Center) on October 11, 2014. The exhibit featured three mummies and more than 200 artifacts.</p>
       <p>Ancient artifacts leave no room for error. Each move is planned in advance, each object is handled with museum protocols, and placement is checked and rechecked before visitors ever see it. Luis brings that same discipline to every collection he touches.</p>
-      <p class="news"><span class="label">In the news</span><span>Sun Sentinel: Ancient Egyptian mummies come to West Palm Beach</span></p>
+      <p class="news"><span class="label">In the news</span><a href="https://www.sun-sentinel.com/2014/10/05/ancient-egyptian-mummies-come-to-west-palm-beach/" target="_blank" rel="noopener">Sun Sentinel: Ancient Egyptian mummies come to West Palm Beach</a></p>
     </div>
   </div>
 </section>
@@ -368,7 +396,7 @@ footer .links a:hover{color:var(--champ)}
   <div class="exp-grid">
     <h2>Experience Highlights</h2>
     <div>
-      <h3 class="label">Notable fairs, auction houses, and institutions</h3>
+      <h3 class="label">Fairs, auction houses, and institutions Luis has worked on with his previous firm</h3>
       <ul class="ruled two">
         <li>Art Basel</li>
         <li>Art Miami</li>
@@ -401,21 +429,17 @@ footer .links a:hover{color:var(--champ)}
     <h2>Who We Serve</h2>
     <ul class="ruled">
       <li>Private collectors and homeowners</li>
-      <li>Interior designers and decorators</li>
-      <li>Galleries and art dealers</li>
-      <li>Museums and cultural institutions</li>
-      <li>Hotels, offices, and corporate collections</li>
-      <li>Framers, auction houses, and art advisors</li>
+      <li>Interior designers, decorators, and art advisors</li>
+      <li>Galleries, dealers, framers, and auction houses</li>
+      <li>Museums, hotels, offices, and corporate collections</li>
     </ul>
   </section>
   <section class="why pad">
     <h2>Why Choose LV Art Solutions</h2>
     <ul class="ruled">
-      <li>20 years of experience with a leading international fine art firm, on multimillion-dollar museum, gallery, and private collections</li>
-      <li>Museum-level care for every piece, no matter the size or value</li>
-      <li>Precision installation that is measured, level, and secure the first time</li>
+      <li>20 years with a leading international fine art firm, on multimillion-dollar museum, gallery, and private collections</li>
       <li>Owner-operated, so Luis personally handles your artwork</li>
-      <li>Clean and respectful work in your home or business</li>
+      <li>Measured, level, and secure the first time, with clean, respectful work in your space</li>
       <li>Insured for your peace of mind</li>
     </ul>
   </section>
@@ -436,28 +460,49 @@ footer .links a:hover{color:var(--champ)}
 </section>
 
 <section class="gal" id="gallery">
-  <h2 class="pad">Gallery</h2>
-  <section class="marquee" aria-label="Gallery of job photos" tabindex="0">
-    <div class="track">
-      <figure class="ph"><img src="assets/gallery-marble-crane.webp" width="736" height="702" loading="lazy" decoding="async" alt="A white marble sculpture lifted by a steel gantry crane on an oceanfront lawn"></figure>
-      <figure class="ph"><img src="assets/gallery-hand-apple.webp" width="1000" height="1223" loading="lazy" decoding="async" alt="A giant white hand-and-green-apple sculpture with a ladder beside it"></figure>
-      <figure class="ph"><img src="assets/gallery-bronze-rigging.webp" width="1000" height="1346" loading="lazy" decoding="async" alt="A bronze statue being rigged with straps off its stone base, palm trees behind"></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-marble-crane.webp" width="736" height="702" loading="lazy" decoding="async" alt=""></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-hand-apple.webp" width="1000" height="1223" loading="lazy" decoding="async" alt=""></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-bronze-rigging.webp" width="1000" height="1346" loading="lazy" decoding="async" alt=""></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-marble-crane.webp" width="736" height="702" loading="lazy" decoding="async" alt=""></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-hand-apple.webp" width="1000" height="1223" loading="lazy" decoding="async" alt=""></figure>
-      <figure class="ph" aria-hidden="true"><img src="assets/gallery-bronze-rigging.webp" width="1000" height="1346" loading="lazy" decoding="async" alt=""></figure>
+  <div class="gal-head pad">
+    <h2>Gallery</h2>
+    <div class="gal-nav">
+      <button class="arrow" type="button" data-dir="-1" aria-label="Previous photos" aria-controls="reel"><i></i></button>
+      <button class="arrow" type="button" data-dir="1" aria-label="Next photos" aria-controls="reel"><i></i></button>
     </div>
-  </section>
+  </div>
+  <p class="gal-sub pad">Selected installs in homes, galleries, corporate atriums and art fairs. Tap a photo to see it full size.</p>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Job photos, scroll sideways">
+      <li><figure><button class="lb-open" type="button" data-full="assets/gallery-marble-crane.webp" data-cap="Marble sculpture lifted by gantry crane, oceanfront estate"><img src="assets/gallery-marble-crane.webp" width="736" height="702" loading="lazy" decoding="async" alt="A white marble sculpture lifted by a steel gantry crane on an oceanfront lawn"></button><figcaption>Marble sculpture lifted by gantry crane, oceanfront estate</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/atrium-suspended-red-lg.webp" data-cap="Suspended sculpture, corporate atrium"><img src="assets/work/atrium-suspended-red.webp" width="879" height="640" loading="lazy" decoding="async" alt="Red suspended sculpture hanging in a multi-storey atrium under a glass roof"></button><figcaption>Suspended sculpture, corporate atrium</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-steel-figure-lg.webp" data-cap="Mirror-polished steel figure, art fair booth"><img src="assets/work/fair-steel-figure.webp" width="480" height="640" loading="lazy" decoding="async" alt="A mirror-polished steel figure sculpture standing in a white art fair booth"></button><figcaption>Mirror-polished steel figure, art fair booth</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/gallery-relief-panels-lg.webp" data-cap="Tall relief panels hung to marked heights, gallery"><img src="assets/work/gallery-relief-panels.webp" width="480" height="640" loading="lazy" decoding="async" alt="Two tall carved relief panels hung on a gallery wall with blue tape level marks"></button><figcaption>Tall relief panels hung to marked heights, gallery</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/home-mirror-spheres-lg.webp" data-cap="Ring of mirrored spheres over a fireplace, private home"><img src="assets/work/home-mirror-spheres.webp" width="480" height="640" loading="lazy" decoding="async" alt="A ring of mirrored and black spheres mounted on a wall above a marble fireplace"></button><figcaption>Ring of mirrored spheres over a fireplace, private home</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-sculpture-wallwork-lg.webp" data-cap="Freestanding sculpture and iridescent wall piece, art fair"><img src="assets/work/fair-sculpture-wallwork.webp" width="853" height="640" loading="lazy" decoding="async" alt="A tall purple freestanding sculpture and an iridescent wall piece in an art fair booth"></button><figcaption>Freestanding sculpture and iridescent wall piece, art fair</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/atrium-prisms-lg.webp" data-cap="Suspended prism installation, corporate atrium"><img src="assets/work/atrium-prisms.webp" width="940" height="640" loading="lazy" decoding="async" alt="Dozens of iridescent glass cubes suspended in a turquoise atrium"></button><figcaption>Suspended prism installation, corporate atrium</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-suspended-yellow-lg.webp" data-cap="Suspended sculpture on a single cable, art fair booth"><img src="assets/work/fair-suspended-yellow.webp" width="480" height="640" loading="lazy" decoding="async" alt="A yellow stacked sculpture hanging from a single cable in the corner of a booth"></button><figcaption>Suspended sculpture on a single cable, art fair booth</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/gallery-hand-apple.webp" data-cap="Oversized outdoor sculpture, installed on site"><img src="assets/gallery-hand-apple.webp" width="1000" height="1223" loading="lazy" decoding="async" alt="A giant white hand-and-green-apple sculpture with a ladder beside it"></button><figcaption>Oversized outdoor sculpture, installed on site</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-wall-text-lg.webp" data-cap="Large canvases and wall text, art fair booth"><img src="assets/work/fair-wall-text.webp" width="853" height="640" loading="lazy" decoding="async" alt="Two large photographic canvases beside a black wall-text piece in an art fair booth"></button><figcaption>Large canvases and wall text, art fair booth</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/home-pop-canvases-lg.webp" data-cap="Stacked canvases, private home"><img src="assets/work/home-pop-canvases.webp" width="480" height="640" loading="lazy" decoding="async" alt="Two pop-art canvases hung one above the other in a living room"></button><figcaption>Stacked canvases, private home</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-blue-works-corner-lg.webp" data-cap="Framed works on paper, art fair booth"><img src="assets/work/fair-blue-works-corner.webp" width="480" height="640" loading="lazy" decoding="async" alt="Large blue framed works on paper hung around the corner of an art fair booth"></button><figcaption>Framed works on paper, art fair booth</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/gallery-painted-banner-lg.webp" data-cap="Painted vinyl banner hung by its grommets"><img src="assets/work/gallery-painted-banner.webp" width="654" height="640" loading="lazy" decoding="async" alt="A large red, black and white painted vinyl banner hung by its grommets"></button><figcaption>Painted vinyl banner hung by its grommets</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-backlit-cutouts-lg.webp" data-cap="Backlit cutout wall pieces, art fair booth"><img src="assets/work/fair-backlit-cutouts.webp" width="480" height="640" loading="lazy" decoding="async" alt="Two black and white cutout wall pieces with yellow backlighting on a fair wall"></button><figcaption>Backlit cutout wall pieces, art fair booth</figcaption></figure></li>
+      <li><figure><button class="lb-open" type="button" data-full="assets/work/fair-blue-works-row-lg.webp" data-cap="Framed works hung to one line, art fair booth"><img src="assets/work/fair-blue-works-row.webp" width="480" height="640" loading="lazy" decoding="async" alt="Blue framed works on paper hung in a row in an art fair booth"></button><figcaption>Framed works hung to one line, art fair booth</figcaption></figure></li>
+  </ul>
 </section>
 
 <section class="contact pad" id="contact">
   <span class="label">Contact</span>
   <h2>Ready to protect and showcase your art? Let's talk.</h2>
   <div class="rows">
-    <a href="tel:+15612235329"><small>Phone</small>561-223-5329</a>
-    <a href="mailto:lvthesolution@gmail.com"><small>Email</small>lvthesolution@gmail.com</a>
+    <a href="tel:+15612235329"><small>Call</small>561-223-5329</a>
+    <a href="sms:+15612235329"><small>Text photos</small>561-223-5329</a>
+    <a href="mailto:lvthesolution@gmail.com"><small>Email</small>lvthesolution@<wbr>gmail.com</a>
+  </div>
+  <div class="quote">
+    <h3 class="label">For a quick quote, send</h3>
+    <ul>
+      <li>A photo of each piece, and of the wall or space</li>
+      <li>Rough sizes, plus weight for sculpture</li>
+      <li>Pickup and delivery addresses</li>
+      <li>The dates that work for you</li>
+    </ul>
   </div>
   <p class="area">Based in Palm Beach County. Available for travel nationwide and internationally.</p>
 </section>
@@ -467,13 +512,25 @@ footer .links a:hover{color:var(--champ)}
   <div class="f">
     <div class="wm">LV ART SOLUTIONS</div>
     <p>Fine Art Services. Art · Care · Precision</p>
-    <p>Luis Velez brings 20 years of experience with a leading international fine art firm, including work on the Egyptian mummy exhibit at the Cox Science Center, to every project.</p>
     <p class="links"><a href="tel:+15612235329">561-223-5329</a><span aria-hidden="true">·</span><a href="mailto:lvthesolution@gmail.com">lvthesolution@gmail.com</a></p>
   </div>
 </footer>
 
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button class="arrow lb-close" type="button" aria-label="Close photo viewer"><b></b></button>
+  <figure><img id="lb-img" alt=""></figure>
+  <div class="lb-bar">
+    <div><span class="lb-n" id="lb-n"></span><p class="lb-cap" id="lb-cap"></p></div>
+    <div class="gal-nav">
+      <button class="arrow" type="button" data-step="-1" aria-label="Previous photo"><i></i></button>
+      <button class="arrow" type="button" data-step="1" aria-label="Next photo"><i></i></button>
+    </div>
+  </div>
+</dialog>
+
 <div class="mbar">
   <a class="btn btn-gold" href="tel:+15612235329">Call</a>
+  <a class="btn btn-line" href="sms:+15612235329">Text</a>
   <a class="btn btn-line" href="mailto:lvthesolution@gmail.com">Email</a>
 </div>
 <script>
@@ -484,12 +541,33 @@ footer .links a:hover{color:var(--champ)}
   nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
   document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
-  matchMedia('(min-width:960px)').addEventListener('change',function(){set(false)});
+  matchMedia('(min-width:1180px)').addEventListener('change',function(){set(false)});
+
+  /* Gallery row: arrow buttons scroll it; they disable at either end */
+  var reel=document.getElementById('reel'),arrows=document.querySelectorAll('.gal-head .arrow');
+  if(reel&&arrows.length===2){
+    var upd=function(){var max=reel.scrollWidth-reel.clientWidth-2;arrows[0].disabled=reel.scrollLeft<=2;arrows[1].disabled=reel.scrollLeft>=max};
+    [].forEach.call(arrows,function(b){b.addEventListener('click',function(){reel.scrollBy({left:+b.dataset.dir*reel.clientWidth*.8,behavior:reduce?'auto':'smooth'})})});
+    reel.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+
+  /* Full-size viewer for every photo marked .lb-open (services + gallery) */
+  var lb=document.getElementById('lb');
+  if(lb&&lb.showModal){
+    var items=[].slice.call(document.querySelectorAll('.lb-open')),cur=0,lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),lbN=document.getElementById('lb-n'),x0=null;
+    var show=function(i){cur=(i+items.length)%items.length;var b=items[cur];lbImg.src=b.dataset.full;lbImg.alt=b.querySelector('img').alt;lbCap.textContent=b.dataset.cap;lbN.textContent=(cur+1)+' / '+items.length};
+    items.forEach(function(b,i){b.addEventListener('click',function(){show(i);lb.showModal()})});
+    lb.addEventListener('click',function(e){var s=e.target.closest('[data-step]');if(s){show(cur+ +s.dataset.step);return}if(e.target.closest('.lb-close')||e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1)});
+    lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+    lb.addEventListener('close',function(){lbImg.removeAttribute('src')});
+  }
+
   if(!('IntersectionObserver' in window))return;
   /* current section in the nav */
   var links={};[].forEach.call(document.querySelectorAll('.nav a'),function(a){links[a.getAttribute('href').slice(1)]=a});
-  var map={experience:'project',who:'project'};
-  var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var id=en.target.id;id=links[id]?id:(map[id]||null);[].forEach.call(document.querySelectorAll('.nav a'),function(a){a.removeAttribute('aria-current')});if(id&&links[id])links[id].setAttribute('aria-current','true')})},{rootMargin:'-35% 0px -60% 0px'});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var id=en.target.id;[].forEach.call(document.querySelectorAll('.nav a'),function(a){a.removeAttribute('aria-current')});if(id&&links[id])links[id].setAttribute('aria-current','true')})},{rootMargin:'-35% 0px -60% 0px'});
   ['about','services','project','experience','who','how','gallery','contact'].forEach(function(id){var e=document.getElementById(id);if(e)spy.observe(e)});
   if(reduce)return;
   /* reveal on scroll */
